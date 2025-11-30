@@ -20,13 +20,6 @@
     Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 */
 
-/**
- * @file
- * @ingroup KNX_03_06_03_04
- * Common External Message Interface
- * @{
- */
-
 #ifndef EIB_CEMI_H
 #define EIB_CEMI_H
 
@@ -48,7 +41,7 @@ private:
   virtual void cmdLeaveMonitor() override;
   virtual void cmdOpen() override;
   virtual void cmdClose() override;
-  virtual void started() override; // do sendReset
+  virtual void started() override;
   virtual const uint8_t * getIndTypes() const override;
   virtual EMIVer getVersion() const override
   {
@@ -60,6 +53,8 @@ private:
 
   bool after_reset = false;
   bool sent_comm_mode = false;
+  int init_step = 0;
+  eibaddr_t usb_addr = 0;  // USB interface individual address
 
   ev::timer reset_timer;
   void reset_timer_cb(ev::timer &w, int revents);
@@ -75,6 +70,4 @@ private:
   }
 };
 
-#endif  /* EIB_CEMI_H */
-
-/** @} */
+#endif
